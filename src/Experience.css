@@ -1,0 +1,62 @@
+/* Reverting timeline styles to the original state */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px; /* Adjusted to center the line with the circle */
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #007bff;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 30px; /* Adjusted for line alignment */
+  margin-bottom: 20px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0; /* Align with the vertical line */
+  top: 0;
+  width: 12px;
+  height: 12px;
+  background-color: #007bff;
+  border-radius: 50%;
+}
+
+/* Styles for the Experience page */
+.techstack-horizontal {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.techstack-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.tech-icon {
+  background-color: #f4f4f4;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Added padding to the fixed tech stack */
+.techstack-horizontal.fixed-bottom {
+  padding: 10px 20px;
+  background-color: #ffffff;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
