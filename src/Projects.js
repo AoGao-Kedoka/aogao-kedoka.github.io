@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './Projects.css'; // Importing a CSS file for styling
 
 function Projects() {
@@ -9,12 +10,12 @@ function Projects() {
         <div className="project-card">
           <h3>Projects</h3>
           <p>Projects in computer graphics, computer vision, deep learning, and XR.</p>
-          <a href="/project-details" className="btn btn-primary">Learn More</a>
+          <Link to="/project-details" className="btn btn-primary">Learn More</Link>
         </div>
         <div className="project-card">
           <h3>GameDev</h3>
           <p>Projects related to game development including GameJam, Prototypes</p>
-          <a href="/games-details" className="btn btn-primary">Explore Games</a>
+          <Link to="/games-details" className="btn btn-primary">Explore Games</Link>
         </div>
       </div>
     </section>
