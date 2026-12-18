@@ -1,0 +1,22 @@
+.section {
+  padding: 5rem 0;
+}
+
+.section--muted {
+  background: var(--color-bg-muted);
+}
+
+.section__title {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.section__subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+  max-width: 60ch;
+}
+
+.section__title + :not(.section__subtitle) {
+  margin-top: 2rem;
+}

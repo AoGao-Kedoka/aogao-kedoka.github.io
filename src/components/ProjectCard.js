@@ -1,30 +1,32 @@
-import React from 'react';
+import Tag from './Tag';
+import './ProjectCard.css';
 
-function ProjectCard({ image, title, description, tags, link }) {
+function ProjectCard({ title, description, image, imageScale = 1, tags = [], link }) {
   return (
-    <div className="col-md-6 mb-4" style={{ display: 'flex', flexDirection: 'column' }}>
-      <div className="project-card" style={{ border: 'none', flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-        <img src={image} alt={title} className="project-image" />
-        <div className="project-content" style={{ flexGrow: 1 }}>
-          <h3>{title}</h3>
-          <p>{description}</p>
-          <div className="project-tags">
-            {tags.map((tag, index) => (
-              <p
-                key={index}
-                className={`project-tag badge ${tag === 'Volumetric Rendering' ? 'bg-secondary' : 'bg-primary'} text-white`}
-                style={{ fontSize: '0.85rem', padding: '0.2rem 0.5rem', marginRight: '0.5rem', borderRadius: '0.25rem' }}
-              >
-                {tag}
-              </p>
-            ))}
-          </div>
+    <article className="project-card">
+      <div className="project-card__media">
+        <img
+          src={image}
+          alt={title}
+          loading="lazy"
+          style={{ width: `${imageScale * 100}%` }}
+        />
+      </div>
+      <div className="project-card__body">
+        <h3 className="project-card__title">{title}</h3>
+        <p className="project-card__description">{description}</p>
+        <div className="project-card__tags">
+          {tags.map((tag) => (
+            <Tag key={tag}>{tag}</Tag>
+          ))}
         </div>
         {link && (
-          <a href={link} className="btn btn-outline-primary mt-2" style={{ fontSize: '0.9rem', padding: '0.4rem 0.8rem', alignSelf: 'flex-start' }} target="_blank" rel="noopener noreferrer">View Source Code</a>
+          <a className="project-card__link" href={link} target="_blank" rel="noopener noreferrer">
+            View source →
+          </a>
         )}
       </div>
-    </div>
+    </article>
   );
 }
 

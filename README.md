@@ -1,26 +1,31 @@
-# My Portfolio
+# Ao Gao – Portfolio
 
-This is a personal portfolio website showcasing my projects and skills. The design is enhanced using Bootstrap for a modern and responsive layout.
+Personal portfolio website, deployed to <https://aogao-kedoka.github.io>.
 
-## Features
+## Project structure
 
-- **About Me Section**: A brief introduction about myself.
-- **Projects Section**: Categorized cards for Work, University, and Game Jam projects.
-- **Responsive Design**: Optimized for all screen sizes using Bootstrap.
+```
+src/
+├── data/         # All site content (profile, experience, education, projects)
+├── components/   # Reusable UI building blocks (Navbar, Section, Timeline, ProjectCard, …)
+├── sections/     # Page sections composed from components + data
+├── styles/       # Global styles and design tokens (CSS variables)
+├── App.js        # Page layout
+└── index.js      # Entry point
+public/imgs/      # Project images
+```
 
-## Getting Started
+To update content, edit the files in `src/data/` — no component changes needed.
 
-To run the project locally:
+## Development
 
-1. Clone the repository.
-2. Install dependencies using `npm install`.
-3. Start the development server with `npm start`.
-
-## Technologies Used
-
-- React
-- Bootstrap
+```bash
+npm install
+npm start       # dev server
+npm test        # run tests
+npm run deploy  # build and publish to the gh-pages branch
+```
 
 ## License
 
-This project is licensed under the MIT License.
+MIT
